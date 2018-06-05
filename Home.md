@@ -143,6 +143,26 @@ Welcome to the interview wiki!
         * db.printSlaveReplicationInf()  
         *  rs.status()
 
-redis、memcached略
-  
-   
+# 综合部分
+* mysql的分布式方案
+  * 类似codis的proxy方案  ，比如atlas做读写分离
+  * Gelera 的方案，主crash的时候，采用paxos算法自动选举新的主，别的为从。
+  * mysql自身的cluster。
+* 分布式数据库下的事务
+   * 消息队列  （需要注意各个消息的状态存储、切换、回滚）
+   * 二次提交的方式 XA
+      * Two Phase Commitment Protocol
+      * 两步  
+           *  prepare
+           * commit/rollback
+* 分布式系统的监控方式
+   *  非docker  
+     * 系统级别  开源插件 zabbix  nagios 配合shell 脚本
+     *  进程级别  shell自己监控
+  * docker
+    * kubernetes  (可适当深入)
+       * 是用于自动部署、扩展和管理容器化（containerized）应用程序的开源系统.
+    * prometheus (单机）
+* 算法方面
+   * kmp算法
+   * paxos 算法
